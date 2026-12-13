@@ -66,3 +66,21 @@ quét kho và đưa cả hai tổng cùng các nhóm, độ hiếm về 0. Bấm
 
 Nếu GitHub chưa có bản chính thức, ứng dụng kiểm tra danh sách phát hành
 công khai và ghi rõ bản thử nghiệm trước khi bạn xác nhận tải.
+
+VỨT THEO Ô · THỬ NGHIỆM WINDOWS
+Chỉ dùng khi quy định trò chơi cho phép macro. Chức năng tùy chọn này gửi
+chuột và phím cho cửa sổ phía trước, có rủi ro mất đồ hoặc bị xử lý tài khoản.
+Không sửa tệp game hoặc đọc bộ nhớ game. Thử với một ô ít giá trị trước.
+
+1. Chơi không viền 1920 × 1080, tiếng Việt, bố cục mặc định trên màn hình
+chính. Mở E → Sinh Vật, cuộn lên đầu. Không để lớp phủ che kho.
+2. Bấm Vứt theo ô, OK rồi chuyển về game trong 5 giây. Chọn ô trên ảnh.
+Mỗi ô chọn sẽ vứt CẢ CHỒNG, kể cả bọ, hải sản và sinh vật hiếm.
+Không chọn ô trống. Không có lọc cá tự động. Chỉ xử lý 8 hàng đầu.
+3. Hết chỗ mặc định dừng. Nếu muốn thử di chuyển, chọn hướng W/A/S/D có
+đường đi an toàn. App đóng kho, thử đi 0,85 giây rồi mở E → Sinh Vật,
+kiểm tra lại ô và thử lại. Tối đa một lần di chuyển mỗi đợt, không dò đường.
+4. Xác nhận rồi chuyển về game trong 5 giây. Không thao tác thêm. Giữ F8
+để dừng. Thao tác đã gửi không thể hoàn tác. Đổi cửa sổ khi đang chạy
+hoặc không nhận diện được giao diện sẽ dừng đợt. Kiểm tra mặt đất và
+quét lại kho để cập nhật số liệu. Số ô thay đổi không phải số cá đã vứt.

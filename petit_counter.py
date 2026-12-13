@@ -514,6 +514,18 @@ def run():
     tk.Button(body, text="Đặt lại tất cả về 0", command=reset_all, cursor="hand2",
               font=("Segoe UI", 10, "bold"), fg="#923729", bg="#fbe9e4",
               relief="flat", bd=0, pady=5).pack(fill="x", padx=2, pady=(6, 0))
+    def drop_dialog():
+        from drop import open_drop
+        if active:
+            toggle()
+        win = getattr(root, "inventory_window", None)
+        if win is not None and win.winfo_exists():
+            messagebox.showinfo(TITLE, "Đóng cửa sổ quét kho trước khi vứt.", parent=root)
+            return
+        open_drop(root)
+
+    ttk.Button(body, text="Vứt theo ô · Thử nghiệm", command=drop_dialog).pack(
+        fill="x", padx=2, pady=(5, 0))
     footer = tk.Frame(body, bg=bg)
     footer.pack(fill="x", pady=(8, 0))
     tk.Label(footer, text=f"Bản dựng {updates.BUILD}", bg=bg, fg=muted,
@@ -584,6 +596,7 @@ def run():
         root.after(65, poll)
 
     if sys.argv[1:] == ["--smoke-test"]:
+        import drop
         from groups import references
         from inventory import load_digits
         references()

@@ -12,3 +12,7 @@
 Nhận diện hình ảnh có thể nhầm khi biểu tượng bị che hoặc bố cục thay đổi. Dùng **Chỉnh số đã bắt** để sửa tổng.
 
 [Hướng dẫn sử dụng](HUONG-DAN.txt) · [Đóng gói Windows](PHAT-HANH.md) · [Giấy phép sử dụng cá nhân](LICENSE)
+
+## Vứt theo ô · Thử nghiệm
+
+Tính năng tùy chọn gửi phím và chuột trên Windows. Chọn thủ công các ô trong 8 hàng đầu. Mỗi ô được chọn sẽ **vứt cả chồng**, không lọc loại hay độ hiếm. Khi hết chỗ có thể thử đi một lần theo hướng chỉ định. Giữ F8 để dừng. Chỉ sử dụng khi quy định trò chơi cho phép. Đọc [hướng dẫn](HUONG-DAN.txt) trước khi dùng.
