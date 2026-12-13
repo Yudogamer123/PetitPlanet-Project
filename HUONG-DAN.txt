@@ -58,3 +58,11 @@ Dữ liệu lưu tại %LOCALAPPDATA%\PetitPlanetCounter\counter.json.
 Khi chuyển máy, đóng ứng dụng trước khi sao chép tệp này. Ứng dụng đọc số
 liệu từ bản cũ trên cùng tài khoản Windows. Ảnh được xử lý trong bộ nhớ
 tại máy. Ứng dụng chỉ liên hệ GitHub khi bạn kiểm tra hoặc tải cập nhật.
+
+Đặt lại tất cả về 0
+Bấm nút dưới hàng chỉnh số và xác nhận. Ứng dụng dừng đếm, đóng cửa sổ
+quét kho và đưa cả hai tổng cùng các nhóm, độ hiếm về 0. Bấm Bắt đầu
+để đếm lại. Thao tác này không thay đổi kho trong game.
+
+Nếu GitHub chưa có bản chính thức, ứng dụng kiểm tra danh sách phát hành
+công khai và ghi rõ bản thử nghiệm trước khi bạn xác nhận tải.

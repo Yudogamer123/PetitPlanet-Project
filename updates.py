@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from queue import Empty, Queue
 from threading import Thread
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from channel import BUILD, REPOSITORY
@@ -25,10 +26,29 @@ def valid_repo(value):
 def latest(repo):
     if not valid_repo(repo):
         raise ValueError("Cần tên kho GitHub theo dạng chủ-kho/tên-kho.")
-    request = Request(f"https://api.github.com/repos/{repo}/releases/latest",
-                      headers={"Accept": "application/vnd.github+json"})
-    with urlopen(request, timeout=15) as response:
-        data = json.loads(response.read(1024 * 1024))
+    def fetch(path):
+        request = Request(f"https://api.github.com/repos/{repo}/releases{path}",
+                          headers={"Accept": "application/vnd.github+json"})
+        with urlopen(request, timeout=15) as response:
+            return json.loads(response.read(2 * 1024 * 1024))
+
+    try:
+        data = fetch("/latest")
+    except HTTPError as error:
+        if error.code != 404:
+            raise
+        try:
+            releases = fetch("?per_page=30")
+        except HTTPError as second:
+            if second.code == 404:
+                raise ValueError("Không tìm thấy kho công khai hoặc không có quyền truy cập.") from second
+            raise
+        builds = [r for r in releases if not r.get("draft")
+                  and re.fullmatch(r"build-[0-9]+", r.get("tag_name", ""))]
+        if not builds:
+            return "Chưa có bản cập nhật công khai cho ứng dụng."
+        stable = [r for r in builds if not r.get("prerelease")]
+        data = max(stable or builds, key=lambda r: int(r["tag_name"][6:]))
     match = re.fullmatch(r"build-([0-9]+)", data["tag_name"])
     if not match:
         raise ValueError("Kênh này chưa có bản phát hành đúng định dạng.")
@@ -41,12 +61,12 @@ def latest(repo):
             digest = asset.get("digest") or ""
             if not re.fullmatch("sha256:[0-9a-f]{64}", digest) or not 0 < asset["size"] <= MAX_SIZE:
                 break
-            return build, asset["browser_download_url"], asset["size"], digest[7:]
+            return build, asset["browser_download_url"], asset["size"], digest[7:], bool(data.get("prerelease"))
     raise ValueError("Thiếu tệp Windows hoặc mã kiểm tra SHA-256.")
 
 
 def download(info, target):
-    _, url, size, expected = info
+    _, url, size, expected = info[:4]
     partial = target.with_suffix(".part")
     try:
         with urlopen(url, timeout=40) as response, partial.open("wb") as out:
@@ -157,11 +177,16 @@ def check(root, folder, close):
     def offer(info):
         if not REPOSITORY:
             config.write_text(repo, encoding="utf-8")
+        if isinstance(info, str):
+            dialog.destroy()
+            messagebox.showinfo("Cập nhật", info, parent=root)
+            return
         if not info:
             dialog.destroy()
             messagebox.showinfo("Cập nhật", f"Đã dùng bản mới nhất của {repo}.", parent=root)
             return
-        if not messagebox.askyesno("Cập nhật", f"Tải và chạy bản dựng {info[0]} từ {repo}? "
+        kind = "bản thử nghiệm" if info[4] else "bản dựng"
+        if not messagebox.askyesno("Cập nhật", f"Tải và chạy {kind} {info[0]} từ {repo}? "
                                    "Ứng dụng sẽ mở lại sau khi cài.", parent=dialog):
             dialog.destroy()
             return

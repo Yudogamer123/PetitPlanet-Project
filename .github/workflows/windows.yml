@@ -1,6 +1,9 @@
 name: Windows release
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["channel.py"]
 permissions:
   contents: write
 jobs:

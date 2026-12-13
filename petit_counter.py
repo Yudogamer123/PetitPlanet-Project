@@ -235,6 +235,12 @@ def save_state(folder, data):
     tmp.replace(folder / "counter.json")
 
 
+def reset_counts(folder, state):
+    cleared = {key: pair(Counter(), Counter()) for key in ("caught", "stock")}
+    save_state(folder, {**state, **cleared})
+    state.update(cleared)
+
+
 def run():
     import tkinter as tk
     from tkinter import ttk, messagebox
@@ -480,6 +486,34 @@ def run():
     adjust.pack(fill="x")
     for label, fn, width in [("−1", subtract, 4), ("+1", manual, 4), ("Chỉnh số đã bắt", edit, 15)]:
         ttk.Button(adjust, text=label, command=fn, width=width).pack(side="left", padx=2, fill="x", expand=True)
+    def reset_all():
+        nonlocal tracker, active
+        running, active = active, False
+        if not messagebox.askyesno("Đặt lại toàn bộ",
+                "Đưa số đã bắt, số trong kho và mọi nhóm, độ hiếm về 0?\n"
+                "Phiên đếm sẽ dừng và cửa sổ quét kho sẽ đóng. "
+                "Bạn không thể hoàn tác thao tác này.",
+                parent=root, default="no", icon="warning"):
+            active = running
+            return
+        try:
+            reset_counts(folder, state)
+        except OSError as error:
+            messagebox.showerror(TITLE, f"Không thể đặt lại. {error}", parent=root)
+            active = running
+            return
+        window = getattr(root, "inventory_window", None)
+        if window is not None and window.winfo_exists():
+            window.destroy()
+        recent.clear()
+        tracker = CatchTracker()
+        toggle_button.configure(text="Bắt đầu")
+        select("caught")
+        status.set("Đã đặt về 0 · Bấm Bắt đầu để đếm")
+
+    tk.Button(body, text="Đặt lại tất cả về 0", command=reset_all, cursor="hand2",
+              font=("Segoe UI", 10, "bold"), fg="#923729", bg="#fbe9e4",
+              relief="flat", bd=0, pady=5).pack(fill="x", padx=2, pady=(6, 0))
     footer = tk.Frame(body, bg=bg)
     footer.pack(fill="x", pady=(8, 0))
     tk.Label(footer, text=f"Bản dựng {updates.BUILD}", bg=bg, fg=muted,
