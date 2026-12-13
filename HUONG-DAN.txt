@@ -1,0 +1,60 @@
+PETIT-PLANET-COUNTER v1.0  •  WINDOWS
+
+BẮT ĐẦU
+
+Nếu bạn nhận tệp Petit-Planet-Counter.exe, đặt tệp trong một thư mục riêng
+có quyền ghi, chẳng hạn Documents\Petit-Planet-Counter. Nhấp đúp để chạy.
+Nếu bạn nhận gói mã nguồn ZIP, giải nén vào thư mục mới, cài Python 3.12
+có pip và Tcl/Tk rồi chạy START.bat. Lần đầu cần Internet để tải thư viện.
+Chạy TAO-EXE.bat để tạo ứng dụng Windows trong thư mục dist.
+
+Đặt game ở chế độ toàn màn hình không viền trên màn hình chính. Các mẫu
+được kiểm tra ở 1920 × 1080. Kéo bộ đếm sang vị trí trống và bấm Bắt đầu.
+Chọn Thu gọn để chỉ xem các số chính và điều khiển. Bấm Tạm dừng khi rời game.
+
+ĐÃ BẮT
+
+• Cần câu → Thủy sinh
+• Vợt côn trùng → Đất liền
+• Kẹp bắt cua ốc → Bờ biển
+
+Giữ biểu tượng dụng cụ dưới phải và thông báo bên trái hiện rõ. Khi dụng cụ
+ẩn trong hoạt ảnh, ứng dụng dùng dụng cụ vừa thấy. Nếu thiếu dữ kiện, ứng dụng
+đối chiếu hình sinh vật hoặc ghi Chưa rõ. Trong mục Nhóm khi bắt, bạn có thể
+chọn cố định một nhóm rồi quay lại Tự nhận diện khi đổi dụng cụ.
+
+Ứng dụng nhận diện dấu F trên màn hình và bỏ qua thông báo xuất hiện cùng lúc
+hoặc trong 0,75 giây sau lần cuối nhìn thấy dấu F. Nếu giao diện bị che, độ trễ
+cao hay hai lượt quá sát nhau, có thể đếm nhầm. Dùng −1 để hoàn tác lượt gần
+nhất trong phiên, +1 để thêm thủ công hoặc Chỉnh số đã bắt để sửa chi tiết.
+Độ hiếm lấy từ nền biểu tượng. Mục Chưa rõ vẫn được cộng vào tổng.
+Nhấn Đã bắt hoặc Trong kho để xem chi tiết từng số. Mỗi con có một nhóm và
+một độ hiếm. Hai hàng thống kê cùng mô tả một tổng.
+
+TRONG KHO
+
+1. Mở kho sinh vật trong game. Bấm Quét kho. Chế độ đếm khi bắt sẽ tạm dừng.
+2. Chọn Mở ảnh kho hoặc Chụp sau 2 giây. Nếu chụp, chuyển về game.
+3. Nhập số hàng đầy đủ của lưới 4 cột. Bấm tâm các ô theo hướng dẫn, kể cả
+   ô trống. Ảnh cắt sát lưới giúp chọn tâm chính xác hơn.
+4. Kiểm tra ảnh phóng to cạnh ô nhập. Ô trống tính 0. Có sinh vật và không
+   hiện số tính 1. Số nhỏ 1–99 là tổng cả ô. Sửa số, màu và nhóm nếu cần.
+5. Chọn Cộng phần này và lưu kho. Phần đầu thay tổng kho cũ. Để cộng các hàng
+   tiếp theo, giữ cửa sổ quét mở và chỉ chọn các hàng chưa tính. Chọn Quét lại
+   từ đầu khi bắt đầu lượt kiểm kê khác. Đóng cửa sổ quét và bấm Bắt đầu để
+   tiếp tục theo dõi. Trong kho hiển thị kết quả lần lưu gần nhất.
+
+CẬP NHẬT VÀ DỮ LIỆU
+
+Bấm Kiểm tra cập nhật. Bản EXE phát hành từ GitHub đã có địa chỉ kho.
+Với bản tự tạo, nếu được hỏi, nhập đúng đường dẫn GitHub do tác giả cung cấp.
+Chỉ xác nhận tải khi đúng nguồn. Ứng dụng kiểm tra SHA-256, cài rồi mở lại.
+Cập nhật tạm dừng bộ đếm. Giữ tên Petit-Planet-Counter.exe để thay tệp.
+Bản cũ nằm trong Petit-Planet-Counter.update.bak sau khi cập nhật thành công.
+Nếu cần khôi phục, đóng app rồi đổi tên bản sao thành Petit-Planet-Counter.exe
+sau khi di chuyển tệp hiện tại ra chỗ khác.
+
+Dữ liệu lưu tại %LOCALAPPDATA%\PetitPlanetCounter\counter.json.
+Khi chuyển máy, đóng ứng dụng trước khi sao chép tệp này. Ứng dụng đọc số
+liệu từ bản cũ trên cùng tài khoản Windows. Ảnh được xử lý trong bộ nhớ
+tại máy. Ứng dụng chỉ liên hệ GitHub khi bạn kiểm tra hoặc tải cập nhật.

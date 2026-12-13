@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# PyInstaller builds and downloaded updates
+/build/
+/dist/
+*.spec
+*.exe
+*.update.part
+*.update.new
+*.update.bak
+/Petit-Planet-Counter*.zip
+
+# Local counter data and settings
+/counter.json
+/counter.tmp
+/rarities.json
+/rarities.tmp
+/total.txt
+/total.tmp
+/repository.txt
+*.log
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

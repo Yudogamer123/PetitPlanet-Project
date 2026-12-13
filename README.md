@@ -1,1 +1,14 @@
 # PetitPlanet-Project
+
+**Petit-Planet-Counter v1.0** là ứng dụng Windows độc lập để đếm sinh vật đã bắt và kiểm kê kho trong Petit Planet. Ứng dụng xử lý ảnh màn hình tại máy và lưu kết quả theo nhóm sinh vật và độ hiếm.
+
+## Sử dụng
+
+1. Tải `Petit-Planet-Counter.exe` từ [Releases](https://github.com/Yudogamer123/PetitPlanet-Project/releases) khi có bản phát hành. Nếu chưa có EXE, tải mã nguồn, giải nén, cài Python 3.12 và chạy `START.bat`.
+2. Mở game trên màn hình chính ở chế độ toàn màn hình không viền. Bấm **Bắt đầu** để theo dõi thông báo bắt sinh vật. Các mẫu đã được thử ở 1920 × 1080.
+3. Bấm **Quét kho** để chụp hoặc mở ảnh kho. Kiểm tra số nhỏ trong từng ô trước khi lưu. Tổng kho phản ánh lần quét đã lưu gần nhất.
+4. Bấm **Kiểm tra cập nhật** để tìm bản dựng mới trên GitHub.
+
+Nhận diện hình ảnh có thể nhầm khi biểu tượng bị che hoặc bố cục thay đổi. Dùng **Chỉnh số đã bắt** để sửa tổng.
+
+[Hướng dẫn sử dụng](HUONG-DAN.txt) · [Đóng gói Windows](PHAT-HANH.md) · [Giấy phép sử dụng cá nhân](LICENSE)
