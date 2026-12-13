@@ -48,7 +48,8 @@ CẬP NHẬT VÀ DỮ LIỆU
 
 Bấm Kiểm tra cập nhật. Bản EXE phát hành từ GitHub đã có địa chỉ kho.
 Với bản tự tạo, nếu được hỏi, nhập đúng đường dẫn GitHub do tác giả cung cấp.
-Chỉ xác nhận tải khi đúng nguồn. Ứng dụng kiểm tra SHA-256, cài rồi mở lại.
+Từ Build 5, nút này tự tải bản công khai có số Build cao nhất, kể cả bản
+thử nghiệm, kiểm tra SHA-256, cài rồi mở lại. Không cài bản nháp.
 Cập nhật tạm dừng bộ đếm. Giữ tên Petit-Planet-Counter.exe để thay tệp.
 Bản cũ nằm trong Petit-Planet-Counter.update.bak sau khi cập nhật thành công.
 Nếu cần khôi phục, đóng app rồi đổi tên bản sao thành Petit-Planet-Counter.exe
@@ -64,8 +65,8 @@ Bấm nút dưới hàng chỉnh số và xác nhận. Ứng dụng dừng đế
 quét kho và đưa cả hai tổng cùng các nhóm, độ hiếm về 0. Bấm Bắt đầu
 để đếm lại. Thao tác này không thay đổi kho trong game.
 
-Nếu GitHub chưa có bản chính thức, ứng dụng kiểm tra danh sách phát hành
-công khai và ghi rõ bản thử nghiệm trước khi bạn xác nhận tải.
+Nếu đang ở Build 3 hoặc 4, giữ tên Petit-Planet-Counter.exe và xác nhận
+một lần khi bản mới đã được phát hành chính thức trên GitHub.
 
 VỨT THEO Ô · THỬ NGHIỆM WINDOWS
 Chỉ dùng khi quy định trò chơi cho phép macro. Chức năng tùy chọn này gửi
@@ -79,7 +80,10 @@ Mỗi ô chọn sẽ vứt CẢ CHỒNG, kể cả bọ, hải sản và sinh v�
 Không chọn ô trống. Không có lọc cá tự động. Chỉ xử lý 8 hàng đầu.
 3. Hết chỗ mặc định dừng. Nếu muốn thử di chuyển, chọn hướng W/A/S/D có
 đường đi an toàn. App đóng kho, thử đi 0,85 giây rồi mở E → Sinh Vật,
-kiểm tra lại ô và thử lại. Tối đa một lần di chuyển mỗi đợt, không dò đường.
+kiểm tra lại ô và thử lại. Tối đa một lần di chuyển mỗi đợt.
+Chọn Tự tìm chỗ để so sánh bốn hướng trên đường lát tím khi hết chỗ.
+App ước lượng theo màu nền và vật cản nhìn thấy. Nếu cả bốn hướng bị
+chắn hoặc khác nền mẫu, app dừng. Không đọc vùng va chạm trong game.
 4. Xác nhận rồi chuyển về game trong 5 giây. Không thao tác thêm. Giữ F8
 để dừng. Thao tác đã gửi không thể hoàn tác. Đổi cửa sổ khi đang chạy
 hoặc không nhận diện được giao diện sẽ dừng đợt. Kiểm tra mặt đất và

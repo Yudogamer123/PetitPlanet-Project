@@ -7,7 +7,7 @@
 1. Tải `Petit-Planet-Counter.exe` từ [Releases](https://github.com/Yudogamer123/PetitPlanet-Project/releases) khi có bản phát hành. Nếu chưa có EXE, tải mã nguồn, giải nén, cài Python 3.12 và chạy `START.bat`.
 2. Mở game trên màn hình chính ở chế độ toàn màn hình không viền. Bấm **Bắt đầu** để theo dõi thông báo bắt sinh vật. Các mẫu đã được thử ở 1920 × 1080.
 3. Bấm **Quét kho** để chụp hoặc mở ảnh kho. Kiểm tra số nhỏ trong từng ô trước khi lưu. Tổng kho phản ánh lần quét đã lưu gần nhất.
-4. Bấm **Kiểm tra cập nhật** để tìm bản dựng mới trên GitHub.
+4. Bấm **Kiểm tra cập nhật** để tự tải, kiểm tra SHA-256, cài và mở lại bản công khai có số Build cao nhất, kể cả Pre-release. Bản Draft không được cài.
 
 Nhận diện hình ảnh có thể nhầm khi biểu tượng bị che hoặc bố cục thay đổi. Dùng **Chỉnh số đã bắt** để sửa tổng.
 
@@ -15,4 +15,4 @@ Nhận diện hình ảnh có thể nhầm khi biểu tượng bị che hoặc b
 
 ## Vứt theo ô · Thử nghiệm
 
-Tính năng tùy chọn gửi phím và chuột trên Windows. Chọn thủ công các ô trong 8 hàng đầu. Mỗi ô được chọn sẽ **vứt cả chồng**, không lọc loại hay độ hiếm. Khi hết chỗ có thể thử đi một lần theo hướng chỉ định. Giữ F8 để dừng. Chỉ sử dụng khi quy định trò chơi cho phép. Đọc [hướng dẫn](HUONG-DAN.txt) trước khi dùng.
+Tính năng tùy chọn gửi phím và chuột trên Windows. Chọn thủ công các ô trong 8 hàng đầu. Mỗi ô được chọn sẽ **vứt cả chồng**, không lọc loại hay độ hiếm. Khi hết chỗ có thể thử đi một lần theo hướng chỉ định hoặc chọn **Tự tìm chỗ** trên đường lát tím. Giữ F8 để dừng. Chỉ sử dụng khi quy định trò chơi cho phép. Đọc [hướng dẫn](HUONG-DAN.txt) trước khi dùng.

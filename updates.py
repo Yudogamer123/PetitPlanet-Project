@@ -28,27 +28,21 @@ def latest(repo):
         raise ValueError("Cần tên kho GitHub theo dạng chủ-kho/tên-kho.")
     def fetch(path):
         request = Request(f"https://api.github.com/repos/{repo}/releases{path}",
-                          headers={"Accept": "application/vnd.github+json"})
+                          headers={"Cache-Control": "no-cache", "Accept": "application/vnd.github+json"})
         with urlopen(request, timeout=15) as response:
-            return json.loads(response.read(2 * 1024 * 1024))
+            return json.loads(response.read(8 * 1024 * 1024))
 
     try:
-        data = fetch("/latest")
+        releases = fetch("?per_page=100")
     except HTTPError as error:
-        if error.code != 404:
-            raise
-        try:
-            releases = fetch("?per_page=30")
-        except HTTPError as second:
-            if second.code == 404:
-                raise ValueError("Không tìm thấy kho công khai hoặc không có quyền truy cập.") from second
-            raise
-        builds = [r for r in releases if not r.get("draft")
-                  and re.fullmatch(r"build-[0-9]+", r.get("tag_name", ""))]
-        if not builds:
-            return "Chưa có bản cập nhật công khai cho ứng dụng."
-        stable = [r for r in builds if not r.get("prerelease")]
-        data = max(stable or builds, key=lambda r: int(r["tag_name"][6:]))
+        if error.code == 404:
+            raise ValueError("Không tìm thấy kho phát hành công khai.") from error
+        raise
+    builds = [r for r in releases if not r.get("draft")
+              and re.fullmatch(r"build-[0-9]+", r.get("tag_name", ""))]
+    if not builds:
+        return "Chưa có bản cập nhật công khai cho ứng dụng."
+    data = max(builds, key=lambda r: int(r["tag_name"][6:]))
     match = re.fullmatch(r"build-([0-9]+)", data["tag_name"])
     if not match:
         raise ValueError("Kênh này chưa có bản phát hành đúng định dạng.")
@@ -92,12 +86,19 @@ def launch(path, *args):
     subprocess.Popen([str(path), *args], cwd=path.parent, env=env)
 
 
+def valid_name(filename):
+    return re.fullmatch(r"Petit-Planet-Counter(?: \([0-9]+\))?\.exe", filename, re.I)
+
+
 def install():
     # Executed from the verified update in the same directory as the old EXE.
     source = Path(sys.executable)
     if source.name != "Petit-Planet-Counter.update.exe":
         return
-    destination = source.with_name(ASSET)
+    filename = sys.argv[2] if len(sys.argv) == 3 else ASSET
+    if not valid_name(filename):
+        return
+    destination = source.with_name(filename)
     pending = source.with_suffix(".new")
     backup = source.with_suffix(".bak")
     try:
@@ -185,21 +186,18 @@ def check(root, folder, close):
             dialog.destroy()
             messagebox.showinfo("Cập nhật", f"Đã dùng bản mới nhất của {repo}.", parent=root)
             return
-        kind = "bản thử nghiệm" if info[4] else "bản dựng"
-        if not messagebox.askyesno("Cập nhật", f"Tải và chạy {kind} {info[0]} từ {repo}? "
-                                   "Ứng dụng sẽ mở lại sau khi cài.", parent=dialog):
-            dialog.destroy()
-            return
-        label.configure(text="Đang tải và kiểm tra SHA-256…")
+        kind = "thử nghiệm" if info[4] else "chính thức"
+        label.configure(text=f"Đang cập nhật Build {BUILD} → {info[0]} ({kind})…\n"
+                             "Kiểm tra SHA-256 rồi tự mở lại ứng dụng.")
         frozen = getattr(sys, "frozen", False)
         directory = Path(sys.executable).parent if frozen else Path(__file__).parent / "dist"
         directory.mkdir(exist_ok=True)
-        if frozen and Path(sys.executable).name != ASSET:
+        if frozen and not valid_name(Path(sys.executable).name):
             raise ValueError(f"Hãy đặt lại tên tệp thành {ASSET}.")
         target = directory / "Petit-Planet-Counter.update.exe"
 
         def restart(_):
-            launch(target, "--install")
+            launch(target, "--install", Path(sys.executable).name if frozen else ASSET)
             dialog.destroy()
             close()
 

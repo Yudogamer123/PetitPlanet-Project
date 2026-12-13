@@ -153,8 +153,35 @@ class Controls:
             self.u.keybd_event(key,0,2,0)
 
 
+def open_direction(frame):
+    """Rank short corridors on the purple pavement in the supplied clip."""
+    if frame.size != (1920,1080):
+        return None
+    rgb = np.asarray(frame.convert("RGB"))[::4,::4].astype(np.int16)
+    r,g,b = rgb.transpose(2,0,1)
+    floor = ((r >= 52) & (r <= 165) & (g >= 42) & (g <= 170)
+             & (r-g >= -14) & (r-g <= 32) & (b-r >= 2)
+             & (b-r <= 60) & (b-g >= 5) & (b-g <= 60))
+    # Penalise saturated blue, green and orange crates, grass and UI.
+    obstacle = (g-r > 18) | (b-r > 63) | (r-g > 38)
+    regions = {'A':(455,570,825,815), 'D':(1095,570,1465,815),
+               'W':(823,222,1097,405), 'S':(823,805,1097,1020)}
+    scores = {}
+    for key,(x,y,x2,y2) in regions.items():
+        roi = np.s_[y//4:y2//4,x//4:x2//4]
+        tiles = floor[roi]
+        blocks = [block.mean() for row in np.array_split(tiles,3)
+                  for block in np.array_split(row,3,axis=1)]
+        clutter = obstacle[roi].mean()
+        if tiles.mean() < .86 or min(blocks)<.63 or clutter>.034:
+            continue
+        texture = np.abs(np.diff(rgb[roi],axis=1)).mean()
+        scores[key] = tiles.mean()+.4*min(blocks)-clutter*3-texture*.014
+    return max(scores,key=scores.get) if scores else None
+
+
 def relocate(io, direction):
-    require(direction in ('W','A','S','D'),'Hết chỗ. Hãy di chuyển rồi chọn lại.')
+    require(direction in ('W','A','S','D','auto'),'Hết chỗ. Hãy di chuyển rồi chọn lại.')
     require(bag(io.frame()[1]),'Không thấy kho để đóng.')
     io.click(1834,45)
     io.wait(.65)
@@ -162,6 +189,10 @@ def relocate(io, direction):
         g=io.frame()[1]
         return not bag(g) and match(g,'hud',1807,93,6,6)
     require(world(),'Không thấy nút Ba Lô. Đã dừng trước khi di chuyển.')
+    if direction == 'auto':
+        direction = open_direction(io.frame()[0])
+        require(direction, 'Không thấy khoảng đường đủ trống. Hãy di chuyển thủ công.')
+        require(world(), 'Giao diện thay đổi trước khi di chuyển.')
     io.key(ord(direction),.85)
     io.wait(.35)
     require(world(),'Màn hình thay đổi sau khi di chuyển.')
@@ -263,17 +294,17 @@ def open_drop(root):
             b.image=pic
             b.grid(row=i//4,column=i%4,padx=2,pady=1)
             buttons.append(b)
-        opts=('Dừng tại chỗ','W · Tiến','A · Trái','S · Lùi','D · Phải')
+        opts=('Dừng tại chỗ','Tự tìm chỗ','W · Tiến','A · Trái','S · Lùi','D · Phải')
         move=tk.StringVar(value=opts[0])
         row=ttk.Frame(panel)
         row.pack(pady=7)
         ttk.Label(row,text='Hết chỗ').pack(side='left',padx=6)
         ttk.Combobox(row,textvariable=move,values=opts,width=16,state='readonly').pack(side='left')
         def begin():
-            direction='' if move.get()==opts[0] else move.get()[0]
+            direction=('', 'auto', 'W', 'A', 'S', 'D')[opts.index(move.get())]
             if not chosen or not messagebox.askyesno('Xác nhận vứt',
                     f'Vứt toàn bộ sinh vật trong {len(chosen)} ô đã chọn? Có thể mất vật phẩm.\n'
-                    + (f'Hết chỗ sẽ thử đi {direction} trong 0,85 giây một lần.\n' if direction else '')
+                    + (f'Hết chỗ sẽ thử đi {direction if direction != "auto" else "theo hướng trống"} trong 0,85 giây một lần.\n' if direction else '')
                     + 'Chuyển về game trong 5 giây, không di chuột. Giữ F8 để dừng.',
                     parent=panel,default='no',icon='warning'):
                 return

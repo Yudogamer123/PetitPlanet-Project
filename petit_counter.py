@@ -539,7 +539,7 @@ def run():
         except (ValueError, OSError) as error:
             messagebox.showerror("Cập nhật", str(error), parent=root)
 
-    tk.Button(footer, text="Kiểm tra cập nhật", command=check_update, cursor="hand2",
+    tk.Button(footer, text="Kiểm tra cập nhật ↗", command=check_update, cursor="hand2",
               font=("Segoe UI", 9, "underline"), fg=mint, bg=bg,
               relief="flat", bd=0).pack(side="right")
 
@@ -616,7 +616,7 @@ def run():
 if __name__ == "__main__":
     if sys.platform != "win32":
         sys.exit("Hãy chạy trên Windows.")
-    if getattr(sys, "frozen", False) and sys.argv[1:] == ["--install"]:
+    if getattr(sys, "frozen", False) and sys.argv[1:2] == ["--install"]:
         updates.install()
         sys.exit(0)
     ctypes.windll.user32.SetProcessDPIAware()
