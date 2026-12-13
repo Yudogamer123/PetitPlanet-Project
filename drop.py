@@ -102,6 +102,7 @@ class Controls:
         self.u = c.windll.user32
         self.u.GetForegroundWindow.restype = c.c_void_p
         self.hwnd = self.u.GetForegroundWindow()
+        self.pid = self.owner()
         self.u.GetAsyncKeyState(0x77)
         bounds = wintypes.RECT()
         require(self.hwnd and self.u.GetWindowRect(wintypes.HWND(self.hwnd), c.byref(bounds))
@@ -110,9 +111,30 @@ class Controls:
         require((self.u.GetSystemMetrics(0),self.u.GetSystemMetrics(1))==(1920,1080),
                 'Chỉ hỗ trợ màn hình chính 1920 × 1080.')
 
+    def owner(self):
+        pid = wintypes.DWORD()
+        if self.hwnd:
+            self.u.GetWindowThreadProcessId(wintypes.HWND(self.hwnd), c.byref(pid))
+        return pid.value
+
+    def focused(self):
+        return bool(self.hwnd and self.pid and self.hwnd == self.u.GetForegroundWindow()
+                    and self.owner() == self.pid)
+
+    def restore(self):
+        # Ask Windows once, while the confirmation panel still owns focus.
+        # If refused, wait for the user. Never switch focus during a drop.
+        require(self.pid and self.owner() == self.pid, 'Cửa sổ game đã đóng. Hãy mở lại kho.')
+        if not self.focused():
+            self.u.SetForegroundWindow(wintypes.HWND(self.hwnd))
+
+    def ready(self):
+        return self.focused() and not any(
+            self.u.GetAsyncKeyState(k)&0x8000 for k in (1,2,16,17,18,91,92))
+
     def guard(self):
         require(not (self.u.GetAsyncKeyState(0x77)&0x8001), 'Đã dừng bằng F8.')
-        require(self.hwnd and self.hwnd==self.u.GetForegroundWindow(), 'Đã đổi cửa sổ.')
+        require(self.focused(), 'Game mất tiêu điểm khi đang chạy. Đã dừng để tránh bấm nhầm.')
         require(not any(self.u.GetAsyncKeyState(k)&0x8000 for k in (16,17,18,91,92)),
                 'Đang giữ phím bổ trợ.')
 
@@ -135,6 +157,10 @@ class Controls:
 
     def click(self,x,y):
         self.point(x,y)
+        self.wait(.10)
+        cursor = wintypes.POINT()
+        require(self.u.GetCursorPos(c.byref(cursor)) and abs(cursor.x-x)<=3 and abs(cursor.y-y)<=3,
+                'Con trỏ chưa đến đúng vị trí. Kiểm tra chế độ cửa sổ và chuột trong game.')
         self.guard()
         self.u.mouse_event(2,0,0,0,0)
         try:
@@ -251,6 +277,28 @@ def execute(io, original, indices, direction, completed):
         completed.append(i)
 
 
+def wait_for_game(root, io, run, warn):
+    deadline = time.monotonic()+15
+    def poll(stable_since=None):
+        now = time.monotonic()
+        if io.u.GetAsyncKeyState(0x77)&0x8001:
+            root.deiconify()
+            return
+        if now >= deadline:
+            root.deiconify()
+            warn('Chưa trở lại cửa sổ game sau 15 giây. Lần sau dùng Alt+Tab về game rồi thả phím.')
+            return
+        if not io.ready():
+            stable_since = None
+        elif stable_since is None:
+            stable_since = now
+        elif now-stable_since >= .7:
+            run()
+            return
+        root.after(50,poll,stable_since)
+    root.after(100,poll)
+
+
 def open_drop(root):
     import tkinter as tk
     from tkinter import messagebox, ttk
@@ -305,16 +353,26 @@ def open_drop(root):
             if not chosen or not messagebox.askyesno('Xác nhận vứt',
                     f'Vứt toàn bộ sinh vật trong {len(chosen)} ô đã chọn? Có thể mất vật phẩm.\n'
                     + (f'Hết chỗ sẽ thử đi {direction if direction != "auto" else "theo hướng trống"} trong 0,85 giây một lần.\n' if direction else '')
-                    + 'Chuyển về game trong 5 giây, không di chuột. Giữ F8 để dừng.',
+                    + 'App sẽ quay lại game. Nếu chưa thấy game, dùng Alt+Tab trong 15 giây. Sau đó thả phím và chuột. Giữ F8 để dừng.',
                     parent=panel,default='no',icon='warning'):
                 return
-            panel.destroy()
+            panel.grab_release()
             root.withdraw()
+            try:
+                io.restore()
+            except Stop as error:
+                panel.destroy()
+                root.deiconify()
+                messagebox.showwarning('Vứt theo ô',str(error),parent=root)
+                return
+            panel.destroy()
             def run():
                 done=[]
                 result='Đã xử lý các ô đã chọn.'
                 try:
-                    io.guard()
+                    _, current = io.frame()
+                    require(bag(current) and not stack(current) and not full(current),
+                            'Đã trở về game nhưng chưa thấy kho Sinh Vật. Chưa bấm chuột.')
                     io.point(780,500)
                     io.wait(.3)
                     execute(io,original,chosen,direction,done)
@@ -324,15 +382,8 @@ def open_drop(root):
                     root.deiconify()
                 messagebox.showinfo('Vứt theo ô',f'{result}\nÔ đã thay đổi: {len(done)}/{len(chosen)}. '
                                     'Quét lại kho để cập nhật tổng.',parent=root)
-            def countdown(n):
-                if io.u.GetAsyncKeyState(0x77)&0x8001:
-                    root.deiconify()
-                elif n:
-                    root.after(50, countdown, n-1)
-                else:
-                    run()
-            io.u.GetAsyncKeyState(0x77)
-            countdown(100)
+            wait_for_game(root,io,run,lambda reason: messagebox.showwarning(
+                'Vứt theo ô', reason, parent=root))
         start=ttk.Button(panel,text='Chưa chọn ô',state='disabled',command=begin,style='Go.TButton')
         start.pack(fill='x')
     root.after(5000,snapshot)

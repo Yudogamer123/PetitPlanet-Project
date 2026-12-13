@@ -28,13 +28,15 @@ jobs:
       - name: Build executable
         shell: cmd
         run: call START.bat ci
+      - name: Test focus and cursor guards
+        run: .venv\Scripts\python.exe -m unittest test_focus
       - name: Check interface and embedded files
         shell: pwsh
         run: |
           $appProcess = Start-Process -FilePath ".\dist\Petit-Planet-Counter.exe" -ArgumentList "--smoke-test" -PassThru
           if (-not $appProcess.WaitForExit(90000)) { throw "Startup test timed out" }
           if ($appProcess.ExitCode -ne 0) { throw "Startup test failed" }
-      - name: Create release and publish approved Build 5 only
+      - name: Create draft for review
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,11 +44,3 @@ jobs:
           $buildNumber = [int]$env:GITHUB_RUN_NUMBER + 1
           gh release create "build-$buildNumber" "dist/Petit-Planet-Counter.exe" "HUONG-DAN.txt" "LICENSE" --draft --target "$env:GITHUB_SHA" --title "Petit-Planet-Counter v1.0 · Build $buildNumber" --notes "Windows x64"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ($buildNumber -eq 5 -and $env:GITHUB_REF -eq "refs/heads/main" -and $env:GITHUB_REPOSITORY -eq "Yudogamer123/PetitPlanet-Project") {
-            gh release edit build-5 --draft=false --latest --notes "Windows x64 · Cập nhật một chạm (bao gồm Pre-release). Vứt theo ô có tùy chọn Tự tìm chỗ trên đường lát tím. Thử nghiệm, giữ F8 để dừng. Đọc HUONG-DAN.txt trước khi dùng."
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            $release = gh api repos/Yudogamer123/PetitPlanet-Project/releases/latest | ConvertFrom-Json
-            $asset = $release.assets | Where-Object name -eq 'Petit-Planet-Counter.exe'
-            $sha = (Get-FileHash dist/Petit-Planet-Counter.exe -Algorithm SHA256).Hash.ToLower()
-            if ($release.tag_name -ne 'build-5' -or $asset.digest -ne "sha256:$sha") { throw "Latest or digest mismatch" }
-          }

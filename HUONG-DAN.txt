@@ -84,7 +84,9 @@ kiểm tra lại ô và thử lại. Tối đa một lần di chuyển mỗi đ�
 Chọn Tự tìm chỗ để so sánh bốn hướng trên đường lát tím khi hết chỗ.
 App ước lượng theo màu nền và vật cản nhìn thấy. Nếu cả bốn hướng bị
 chắn hoặc khác nền mẫu, app dừng. Không đọc vùng va chạm trong game.
-4. Xác nhận rồi chuyển về game trong 5 giây. Không thao tác thêm. Giữ F8
+4. Xác nhận rồi để app tự quay lại game. Nếu Windows chưa chuyển,
+dùng Alt+Tab về đúng cửa sổ game trong 15 giây, thả phím và chuột.
+Giữ nguyên kho, không chuyển cửa sổ khi app đang thao tác. Giữ F8
 để dừng. Thao tác đã gửi không thể hoàn tác. Đổi cửa sổ khi đang chạy
 hoặc không nhận diện được giao diện sẽ dừng đợt. Kiểm tra mặt đất và
 quét lại kho để cập nhật số liệu. Số ô thay đổi không phải số cá đã vứt.
