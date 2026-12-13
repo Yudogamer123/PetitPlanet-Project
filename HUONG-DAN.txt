@@ -8,8 +8,14 @@ Nếu bạn nhận gói mã nguồn ZIP, giải nén vào thư mục mới, cài
 có pip và Tcl/Tk rồi chạy START.bat. Lần đầu cần Internet để tải thư viện.
 Chạy TAO-EXE.bat để tạo ứng dụng Windows trong thư mục dist.
 
-Đặt game ở chế độ toàn màn hình không viền trên màn hình chính. Các mẫu
-được kiểm tra ở 1920 × 1080. Kéo bộ đếm sang vị trí trống và bấm Bắt đầu.
+Chọn Cửa Sổ hoặc Toàn Màn Hình Không Viền ở độ phân giải bạn muốn.
+Kéo bộ đếm sang vị trí không che thông báo, công cụ và nút Nhặt.
+Bấm Bắt đầu rồi chuyển thẳng về game. App theo dõi cửa sổ đầu tiên
+bạn chuyển tới, bỏ qua viền và thanh tiêu đề. Nếu chọn nhầm cửa sổ,
+bấm Tạm dừng rồi Bắt đầu lại. Khi game mất tiêu điểm, bộ đếm chờ.
+Giữ toàn bộ vùng chơi trên màn hình. App tự tính lại khi bạn kéo hoặc
+đổi kích thước cửa sổ trong lúc đếm. Nếu chữ quá nhỏ hoặc mờ,
+hãy tăng độ phân giải hoặc mở rộng cửa sổ trước khi quét.
 Chọn Thu gọn để chỉ xem các số chính và điều khiển. Bấm Tạm dừng khi rời game.
 
 ĐÃ BẮT
@@ -73,8 +79,9 @@ Chỉ dùng khi quy định trò chơi cho phép macro. Chức năng tùy chọn
 chuột và phím cho cửa sổ phía trước, có rủi ro mất đồ hoặc bị xử lý tài khoản.
 Không sửa tệp game hoặc đọc bộ nhớ game. Thử với một ô ít giá trị trước.
 
-1. Chơi không viền 1920 × 1080, tiếng Việt, bố cục mặc định trên màn hình
-chính. Mở E → Sinh Vật, cuộn lên đầu. Không để lớp phủ che kho.
+1. Chơi cửa sổ hoặc không viền, tiếng Việt, bố cục mặc định.
+Nếu di chuyển hoặc đổi kích thước cửa sổ trong lúc vứt, app dừng.
+Mở lại Vứt theo ô để chụp lại sau khi đổi kích thước. Mở E → Sinh Vật, cuộn lên đầu. Không để lớp phủ che kho.
 2. Bấm Vứt theo ô, OK rồi chuyển về game trong 5 giây. Chọn ô trên ảnh.
 Mỗi ô chọn sẽ vứt CẢ CHỒNG, kể cả bọ, hải sản và sinh vật hiếm.
 Không chọn ô trống. Không có lọc cá tự động. Chỉ xử lý 8 hàng đầu.

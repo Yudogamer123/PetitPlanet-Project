@@ -10,6 +10,9 @@ class FocusTests(unittest.TestCase):
         self.io.pid = 999
         self.io.owner = Mock(return_value=999)
         self.io.u = Mock()
+        self.io.view = drop.viewport.View(30,40,1280,720)
+        self.io.anchor = 'right'
+        self.io.check_view = Mock()
         self.io.u.GetAsyncKeyState.return_value = 0
         self.io.u.GetForegroundWindow.return_value = 456
 

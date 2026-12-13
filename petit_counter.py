@@ -8,9 +8,10 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageGrab, ImageTk, ImageDraw
+from PIL import Image, ImageTk, ImageDraw
 
 import updates
+import viewport
 
 from hud import Hud
 from groups import GROUPS, AUTO, identify
@@ -391,8 +392,10 @@ def run():
     def record(tier):
         change(tier, tracker.group if mode.get() == AUTO else mode.get(), 1)
 
+    target = None
     def toggle():
-        nonlocal active
+        nonlocal active, target
+        target = None
         active = not active
         if not active:
             pending = tracker.finish()
@@ -572,27 +575,31 @@ def run():
     user32 = ctypes.windll.user32
     width, height = user32.GetSystemMetrics(0), user32.GetSystemMetrics(1)
     root.update_idletasks()
-    root.geometry(f"+{max(0, width-root.winfo_reqwidth()-28)}+95")
-    scale = height / 1080
-    def region(screen, x, y, w, h):
-        box = tuple(round(v * scale) for v in (x, y, x+w, y+h))
-        return screen.crop(box).resize((w, h), Image.Resampling.BILINEAR)
-
+    if root.winfo_reqheight() > height-70:
+        root.tk.call('tk','scaling',max(.8,root.tk.call('tk','scaling')*(height-90)/root.winfo_reqheight()))
+        root.update_idletasks()
+    root.geometry(f"+{max(0, width-root.winfo_reqwidth()-28)}+{max(0,min(95,height-root.winfo_reqheight()-60))}")
 
     def poll():
+        nonlocal target
         if active:
             try:
-                with ImageGrab.grab() as screen:
-                    frame = region(screen, 0, 470, 500, 260)
-                    tool = region(screen, width/scale - 158, 794, 128, 128)
-                    prompt = region(screen, width/(2*scale) + 280, 590, 400, 180)
+                hwnd = viewport.foreground()
+                if target and hwnd != target:
+                    raise OSError('Quay lại cửa sổ game')
+                viewbox = viewport.client(hwnd)
+                target = hwnd
+                with viewbox.grab() as screen:
+                    frame = viewbox.region(screen,'left',0,470,500,260)
+                    tool = viewbox.region(screen,'right',1762,794,128,128)
+                    prompt = viewbox.region(screen,'center',1240,590,400,180)
+                if status.get().startswith('Chờ ·'):
+                    status.set(f'Đang theo dõi · {viewbox.width} × {viewbox.height}')
                 tier = tracker.observe(frame, time.monotonic(), tool, prompt)
                 if tier is not None:
                     record(tier)
-                elif status.get() == "Không đọc được màn hình":
-                    status.set("Đang theo dõi")
-            except OSError:
-                status.set("Không đọc được màn hình")
+            except OSError as error:
+                status.set("Chờ · " + str(error)[:35])
         root.after(65, poll)
 
     if sys.argv[1:] == ["--smoke-test"]:
@@ -619,7 +626,7 @@ if __name__ == "__main__":
     if getattr(sys, "frozen", False) and sys.argv[1:2] == ["--install"]:
         updates.install()
         sys.exit(0)
-    ctypes.windll.user32.SetProcessDPIAware()
+    viewport.dpi()
     mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "Local\\PetitPlanetCounter")
     if ctypes.windll.kernel32.GetLastError() == 183:
         ctypes.windll.user32.MessageBoxW(None, "Bộ đếm đang mở.", TITLE, 0)

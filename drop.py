@@ -5,7 +5,8 @@ from ctypes import wintypes
 import time
 import zlib
 import numpy as np
-from PIL import ImageGrab, ImageTk
+from PIL import ImageTk
+import viewport
 from drop_masks import MASKS
 
 patterns = {}
@@ -104,12 +105,12 @@ class Controls:
         self.hwnd = self.u.GetForegroundWindow()
         self.pid = self.owner()
         self.u.GetAsyncKeyState(0x77)
-        bounds = wintypes.RECT()
-        require(self.hwnd and self.u.GetWindowRect(wintypes.HWND(self.hwnd), c.byref(bounds))
-                and bounds.left <= 0 and bounds.top <= 0 and bounds.right >= 1920
-                and bounds.bottom >= 1080, 'Game cần ở chế độ toàn màn hình không viền.')
-        require((self.u.GetSystemMetrics(0),self.u.GetSystemMetrics(1))==(1920,1080),
-                'Chỉ hỗ trợ màn hình chính 1920 × 1080.')
+        self.view = viewport.client(self.hwnd)
+        self.anchor = None
+
+    def check_view(self):
+        require(viewport.client(self.hwnd) == self.view,
+                'Cửa sổ đã di chuyển hoặc đổi kích thước. Chọn lại các ô.')
 
     def owner(self):
         pid = wintypes.DWORD()
@@ -147,17 +148,33 @@ class Controls:
 
     def frame(self):
         self.guard()
-        im=ImageGrab.grab()
+        self.check_view()
+        raw = self.view.grab()
+        self.raw = raw
+        if self.anchor is None:
+            for anchor in ('right','stretch','center'):
+                im = self.view.region(raw,anchor)
+                if bag(np.asarray(im.convert('L'))):
+                    self.anchor = anchor
+                    break
+            require(self.anchor, 'Không nhận ra mục Sinh Vật. Kiểm tra bố cục và độ phân giải.')
+        im = self.view.region(raw,self.anchor)
+        self.check_view()
         self.guard()
         return im,np.asarray(im.convert('L'))
 
     def point(self,x,y):
         self.guard()
+        self.check_view()
+        x,y = self.view.point(x,y,self.anchor)
         require(self.u.SetCursorPos(x,y),'Không đặt được con trỏ.')
 
+        return x,y
+
     def click(self,x,y):
-        self.point(x,y)
+        x,y = self.point(x,y)
         self.wait(.10)
+        self.check_view()
         cursor = wintypes.POINT()
         require(self.u.GetCursorPos(c.byref(cursor)) and abs(cursor.x-x)<=3 and abs(cursor.y-y)<=3,
                 'Con trỏ chưa đến đúng vị trí. Kiểm tra chế độ cửa sổ và chuột trong game.')
@@ -216,7 +233,8 @@ def relocate(io, direction):
         return not bag(g) and match(g,'hud',1807,93,6,6)
     require(world(),'Không thấy nút Ba Lô. Đã dừng trước khi di chuyển.')
     if direction == 'auto':
-        direction = open_direction(io.frame()[0])
+        io.frame()
+        direction = open_direction(io.view.region(io.raw,'center'))
         require(direction, 'Không thấy khoảng đường đủ trống. Hãy di chuyển thủ công.')
         require(world(), 'Giao diện thay đổi trước khi di chuyển.')
     io.key(ord(direction),.85)
@@ -304,7 +322,7 @@ def open_drop(root):
     from tkinter import messagebox, ttk
     if not messagebox.askokcancel('Vứt theo ô · Thử nghiệm',
             'Mở Ba Lô → Sinh Vật, cuộn lên đầu và đưa chuột ra ngoài lưới. '
-            'Dùng màn hình chính 1920 × 1080, game không viền, giao diện tiếng Việt.\n\n'
+            'Cửa sổ hoặc không viền, tiếng Việt. Giữ nguyên vị trí và kích thước game khi vứt.\n\n'
             'Sau khi bấm OK, chuyển về game trong 5 giây để chụp các ô. '
             'Chưa có thao tác vứt ở bước này.',parent=root):
         return
@@ -336,8 +354,9 @@ def open_drop(root):
             buttons[i].configure(bg='#087963' if i in chosen else '#e4e9e6',
                                  relief='sunken' if i in chosen else 'flat')
             start.configure(text=f'Vứt {len(chosen)} ô đã chọn',state='normal' if chosen else 'disabled')
+        side=max(20,min(58,(panel.winfo_screenheight()-300)//8))
         for i in range(32):
-            pic=ImageTk.PhotoImage(tile(original,i).resize((58,58)))
+            pic=ImageTk.PhotoImage(tile(original,i).resize((side,side)))
             b=tk.Button(grid,image=pic,relief='flat',bd=4,bg='#e4e9e6',command=lambda n=i:mark(n))
             b.image=pic
             b.grid(row=i//4,column=i%4,padx=2,pady=1)

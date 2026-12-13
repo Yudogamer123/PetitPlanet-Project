@@ -29,7 +29,7 @@ jobs:
         shell: cmd
         run: call START.bat ci
       - name: Test focus and cursor guards
-        run: .venv\Scripts\python.exe -m unittest test_focus
+        run: .venv\Scripts\python.exe -m unittest test_focus test_viewport
       - name: Check interface and embedded files
         shell: pwsh
         run: |

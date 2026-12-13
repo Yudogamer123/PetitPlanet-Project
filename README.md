@@ -5,7 +5,7 @@
 ## Sử dụng
 
 1. Tải `Petit-Planet-Counter.exe` từ [Releases](https://github.com/Yudogamer123/PetitPlanet-Project/releases) khi có bản phát hành. Nếu chưa có EXE, tải mã nguồn, giải nén, cài Python 3.12 và chạy `START.bat`.
-2. Mở game trên màn hình chính ở chế độ toàn màn hình không viền. Bấm **Bắt đầu** để theo dõi thông báo bắt sinh vật. Các mẫu đã được thử ở 1920 × 1080.
+2. Chọn **Cửa Sổ** hoặc **Toàn Màn Hình Không Viền** trong game. Bấm **Bắt đầu** rồi chuyển về game. Ứng dụng theo dõi vùng bên trong cửa sổ đầu tiên bạn chuyển tới. Khi đổi sang ứng dụng khác, bộ đếm chờ bạn quay lại. Độ chính xác phụ thuộc vào độ nét và bố cục giao diện.
 3. Bấm **Quét kho** để chụp hoặc mở ảnh kho. Kiểm tra số nhỏ trong từng ô trước khi lưu. Tổng kho phản ánh lần quét đã lưu gần nhất.
 4. Bấm **Kiểm tra cập nhật** để tự tải, kiểm tra SHA-256, cài và mở lại bản công khai có số Build cao nhất, kể cả Pre-release. Bản Draft không được cài.
 

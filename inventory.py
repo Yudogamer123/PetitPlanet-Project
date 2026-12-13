@@ -3,7 +3,8 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageGrab, ImageTk
+from PIL import Image, ImageTk
+import viewport
 
 from groups import GROUPS, identify
 from rarity import TIERS, UNKNOWN, classify, group_counts, summary
@@ -347,7 +348,7 @@ def open_inventory(root, save_snapshot):
 
         def finish():
             try:
-                image = ImageGrab.grab().convert("RGB")
+                image = viewport.client(viewport.foreground()).grab().convert("RGB")
             except OSError as error:
                 image = None
                 message = str(error)
