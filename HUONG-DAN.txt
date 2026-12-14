@@ -4,9 +4,12 @@ BẮT ĐẦU
 
 Nếu bạn nhận tệp Petit-Planet-Counter.exe, đặt tệp trong một thư mục riêng
 có quyền ghi, chẳng hạn Documents\Petit-Planet-Counter. Nhấp đúp để chạy.
-Nếu bạn nhận gói mã nguồn ZIP, giải nén vào thư mục mới, cài Python 3.12
-có pip và Tcl/Tk rồi chạy START.bat. Lần đầu cần Internet để tải thư viện.
-Chạy TAO-EXE.bat để tạo ứng dụng Windows trong thư mục dist.
+Không cần cài Python. Nếu đã tải Petit-Planet-Counter-Windows-x64.zip,
+giải nén toàn bộ rồi mở Petit-Planet-Counter.exe hoặc START.bat.
+Nếu thấy trình cài Python, đóng nó và tải đúng ứng dụng Windows tại
+https://github.com/Yudogamer123/PetitPlanet-Project/releases/latest/download/Petit-Planet-Counter.exe
+Source code và Code → Download ZIP chỉ chứa mã nguồn. TAO-EXE.bat
+dành cho người tự đóng gói ứng dụng và yêu cầu Python.
 
 Chọn Cửa Sổ hoặc Toàn Màn Hình Không Viền ở độ phân giải bạn muốn.
 Kéo bộ đếm sang vị trí không che thông báo, công cụ và nút Nhặt.
